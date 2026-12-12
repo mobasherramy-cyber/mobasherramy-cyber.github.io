@@ -1,0 +1,28 @@
+{
+  "name": "سيستم تشغيل إيسترن أكسيس",
+  "short_name": "إيسترن أكسيس",
+  "description": "سيستم تشغيل إيسترن أكسيس للتجارة: طلبات الصيانة والعملاء والفنيون والماليات",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": ".",
+  "scope": ".",
+  "id": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07182e",
+  "theme_color": "#07182e",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
