@@ -217,7 +217,7 @@ let reportMonth='';
 const arDigits=v=>str(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
 const num=v=>{const x=parseFloat(arDigits(v).replace(/,/g,''));return isFinite(x)?x:0};
 const fmt=v=>num(v).toLocaleString('en-US',{maximumFractionDigits:2});
-const validDate=v=>{if(!v)return true;if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;const d=new Date(v+'T00:00:00');return !isNaN(d)&&d.toISOString().slice(0,10)===v};
+const validDate=v=>{if(!v)return true;const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(!m)return false;const d=new Date(+m[1],+m[2]-1,+m[3]);return d.getFullYear()===+m[1]&&d.getMonth()===+m[2]-1&&d.getDate()===+m[3]};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const remaining=o=>(o.ap===''||o.ap===null||o.ap===undefined)?null:num(o.ap)-num(o.rc);
